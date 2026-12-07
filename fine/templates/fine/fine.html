@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+
+{% block title %}Fine Payment{% endblock %}
+
+{% block content %}
+
+<style>
+    .fine-page {
+        padding: 25px;
+        background: #eef3f8;
+        min-height: 100vh;
+    }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 42px;
+        font-weight: 700;
+        color: #071b41;
+        margin: 5px 0 30px 0;
+    }
+
+    .page-title i {
+        font-size: 40px;
+    }
+
+    .fine-form-box {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 45px;
+    }
+
+    .fine-form-box select,
+    .fine-form-box input {
+        height: 70px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        padding: 0 28px;
+        font-size: 20px;
+        outline: none;
+        flex: 1;
+    }
+
+    .fine-form-box select:focus,
+    .fine-form-box input:focus {
+        border-color: #2563eb;
+    }
+
+    .pay-btn {
+        height: 70px;
+        padding: 0 35px;
+        border: none;
+        border-radius: 12px;
+        background: #2864e8;
+        color: white;
+        font-size: 23px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .pay-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .fine-table-box {
+        background: white;
+        border-radius: 18px;
+        overflow-x: auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .fine-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+    }
+
+    .fine-table thead {
+        background: #2864e8;
+        color: white;
+    }
+
+    .fine-table th {
+        padding: 22px 20px;
+        font-size: 20px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .fine-table td {
+        padding: 20px;
+        font-size: 18px;
+        border-bottom: 1px solid #eee;
+        white-space: nowrap;
+    }
+
+    .fine-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .paid {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 7px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .unpaid {
+        background: #fee2e2;
+        color: #dc2626;
+        padding: 7px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .no-record {
+        text-align: center !important;
+        padding: 35px !important;
+        font-size: 22px !important;
+    }
+
+    .delete-btn {
+        background: #ef4444;
+        color: white;
+        border: none;
+        padding: 9px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+    }
+</style>
+
+
+<div class="fine-page">
+
+    <!-- PAGE TITLE -->
+    <h1 class="page-title">
+        <i class="fas fa-credit-card"></i>
+        Fine Payment
+    </h1>
+
+
+    <!-- PAY FINE FORM -->
+    <form method="POST" class="fine-form-box">
+
+        {% csrf_token %}
+
+        <select name="student" required>
+            <option value="">Select Student</option>
+
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.name }} (ID: {{ student.id }})
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter Fine Amount"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <button type="submit" class="pay-btn">
+            💳 Pay Fine
+        </button>
+
+    </form>
+
+
+    <!-- FINE RECORDS -->
+    <div class="fine-table-box">
+
+        <table class="fine-table">
+
+            <thead>
+                <tr>
+                    <th>Fine ID</th>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Book Name</th>
+                    <th>Fine Amount</th>
+                    <th>Payment Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for fine in fines %}
+
+                <tr>
+
+                    <!-- Fine ID -->
+                    <td>
+                        #{{ fine.id }}
+                    </td>
+
+
+                    <!-- Student ID -->
+                    <td>
+                        {{ fine.student.id }}
+                    </td>
+
+
+                    <!-- Student Name -->
+                    <td>
+                        {{ fine.student.name }}
+                    </td>
+
+
+                    <!-- Book Name -->
+                    <td>
+                        {% if fine.book %}
+                            {{ fine.book.title }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+
+                    <!-- Fine Amount -->
+                    <td>
+                        ₹{{ fine.amount }}
+                    </td>
+
+
+                    <!-- Payment Status -->
+                    <td>
+
+                        {% if fine.payment_status == "Paid" %}
+
+                            <span class="paid">
+                                Paid
+                            </span>
+
+                        {% else %}
+
+                            <span class="unpaid">
+                                Unpaid
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Delete -->
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{% url 'delete_fine' fine.id %}"
+                            style="display:inline;"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="delete-btn"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="no-record">
+                        No Fine Records Found
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

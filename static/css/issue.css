@@ -1,0 +1,96 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.issue-page{
+    width:100%;
+    padding:30px;
+}
+
+.issue-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.issue-header h1{
+    font-size:32px;
+    color:#2c3e50;
+}
+
+.add-btn{
+    background:#2563eb;
+    color:#fff;
+    padding:12px 22px;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+.table-box{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+thead{
+    background:#2563eb;
+}
+
+thead th{
+    color:#fff;
+    padding:18px;
+    text-align:center;
+}
+
+tbody td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tbody tr:hover{
+    background:#f5f9ff;
+}
+
+.issued{
+    color:#16a34a;
+    font-weight:600;
+}
+
+.returned{
+    color:#dc2626;
+    font-weight:600;
+}
+
+.edit{
+    color:#16a34a;
+    font-size:20px;
+    margin-right:15px;
+}
+
+.delete{
+    color:#dc2626;
+    font-size:20px;
+}
+
+.edit:hover,
+.delete:hover{
+    opacity:.7;
+}

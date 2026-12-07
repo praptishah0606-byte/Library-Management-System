@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Book</title>
+
+<link rel="stylesheet" href="{% static 'css/books.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+📚 Library
+</div>
+
+<ul>
+
+<li><a href="/dashboard/"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+
+<li><a class="active" href="/books/"><i class="fa-solid fa-book"></i> Books</a></li>
+
+<li><a href="/students/"><i class="fa-solid fa-user-graduate"></i> Students</a></li>
+
+<li><a href="/transactions/"><i class="fa-solid fa-right-left"></i> Issue / Return</a></li>
+
+<li><a href="/reports/"><i class="fa-solid fa-chart-column"></i> Reports</a></li>
+
+<li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+
+<li><a href="/"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>
+
+<i class="fa-solid fa-pen"></i>
+
+Edit Book
+
+</h2>
+
+<a href="{% url 'books' %}" class="btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</div>
+
+<div class="form-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="input-box">
+
+<label>Book Name</label>
+
+{{ form.title }}
+
+</div>
+
+<div class="input-box">
+
+<label>Author</label>
+
+{{ form.author }}
+
+</div>
+
+<div class="input-box">
+
+<label>Category</label>
+
+{{ form.category }}
+
+</div>
+
+<div class="input-box">
+
+<label>Quantity</label>
+
+{{ form.quantity }}
+
+</div>
+
+<div class="buttons">
+
+<button type="submit" class="save">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Update Book
+
+</button>
+
+<a href="{% url 'books' %}" class="cancel">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

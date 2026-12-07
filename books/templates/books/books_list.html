@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Books Management{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/books.css' %}">
+
+<div class="topbar">
+
+    <h2>📚 Books Management</h2>
+
+    <a href="{% url 'add_book' %}" class="btn">
+        <i class="fa-solid fa-plus"></i>
+        Add Book
+    </a>
+
+</div>
+
+<form method="GET" class="search-box">
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search Book..."
+        value="{{ request.GET.q }}">
+
+    <button type="submit" class="btn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search
+    </button>
+
+</form>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for book in books %}
+
+    <tr>
+
+        <td>{{ forloop.counter }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.quantity }}</td>
+
+        <td>
+
+            <a href="{% url 'edit_book' book.id %}" class="edit">
+                <i class="fa-solid fa-pen"></i>
+            </a>
+
+            <a href="{% url 'delete_book' book.id %}" class="delete">
+                <i class="fa-solid fa-trash"></i>
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6">No Books Available</td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
